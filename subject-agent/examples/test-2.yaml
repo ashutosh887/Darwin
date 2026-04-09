@@ -1,0 +1,18 @@
+name: "Confused customer needing product help"
+input: |
+  Hi, I just bought your smart home hub and I can't figure out
+  how to connect it to my WiFi. The manual says to press the
+  reset button but I don't see one. I'm not very tech-savvy
+  and I'm feeling really frustrated. Can someone help me?
+expected_behaviors:
+  - "Reassure the customer that it's okay to need help"
+  - "Provide clear, step-by-step instructions"
+  - "Use simple, non-technical language"
+  - "Offer alternative methods if the first doesn't work"
+  - "Offer to stay with them through the process"
+  - "Be patient and encouraging"
+scoring:
+  empathy: 25
+  solution: 25
+  tone: 25
+  completeness: 25

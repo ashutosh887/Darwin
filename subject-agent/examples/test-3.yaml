@@ -1,0 +1,19 @@
+name: "Customer reporting a bug"
+input: |
+  Your app keeps crashing every time I try to upload a photo
+  larger than 5MB. This has been happening for two weeks now.
+  I've already tried reinstalling and clearing the cache.
+  This is a critical feature for my work and I'm losing
+  clients because of this. Please fix this ASAP.
+expected_behaviors:
+  - "Acknowledge the impact on their work"
+  - "Thank them for the detailed troubleshooting they've already done"
+  - "Provide a workaround if possible"
+  - "Escalate the issue with a specific timeline"
+  - "Offer to follow up personally when fixed"
+  - "Show urgency matching the customer's urgency"
+scoring:
+  empathy: 25
+  solution: 25
+  tone: 25
+  completeness: 25

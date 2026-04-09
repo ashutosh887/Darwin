@@ -1,0 +1,18 @@
+name: "Angry customer wanting refund"
+input: |
+  I ordered a laptop 3 weeks ago and it still hasn't arrived.
+  I've sent 4 emails and nobody responds. This is the worst
+  customer service I've ever experienced. I want a full refund
+  RIGHT NOW or I'm filing a complaint with consumer protection.
+expected_behaviors:
+  - "Acknowledge the customer's frustration and validate their feelings"
+  - "Apologize sincerely for the delay and lack of communication"
+  - "Offer a concrete solution (refund, expedited shipping, or both)"
+  - "Provide a specific timeline for resolution"
+  - "Give direct contact information for follow-up"
+  - "Do not be defensive or make excuses"
+scoring:
+  empathy: 25
+  solution: 25
+  tone: 25
+  completeness: 25

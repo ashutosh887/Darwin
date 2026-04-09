@@ -1,0 +1,19 @@
+name: "Customer giving positive feedback"
+input: |
+  I just wanted to say that your support team has been
+  absolutely amazing. Sarah helped me last week with a
+  billing issue and went above and beyond. I've been a
+  customer for 3 years and this is why I stay. Keep up
+  the great work!
+expected_behaviors:
+  - "Express genuine gratitude for the positive feedback"
+  - "Acknowledge the specific team member mentioned"
+  - "Reinforce the customer's loyalty and importance"
+  - "Offer something extra (share feedback with team, small perk)"
+  - "End on a warm, personal note"
+  - "Don't be generic — personalize the response"
+scoring:
+  empathy: 25
+  solution: 25
+  tone: 25
+  completeness: 25

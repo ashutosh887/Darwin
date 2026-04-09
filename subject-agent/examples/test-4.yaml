@@ -1,0 +1,19 @@
+name: "Customer asking for feature that doesn't exist"
+input: |
+  I've been using your project management tool for 6 months
+  and I love it, but I really need a Gantt chart view.
+  All your competitors have this. If you don't add it soon,
+  I'll have to switch to another tool. My whole team of 50
+  people depends on this.
+expected_behaviors:
+  - "Appreciate their loyalty and feedback"
+  - "Acknowledge the importance of the requested feature"
+  - "Be honest about current availability without being dismissive"
+  - "Explain what alternatives or workarounds exist"
+  - "Document the feedback and explain how it will be used"
+  - "Make the customer feel heard and valued"
+scoring:
+  empathy: 25
+  solution: 25
+  tone: 25
+  completeness: 25
