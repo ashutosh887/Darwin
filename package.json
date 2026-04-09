@@ -1,0 +1,28 @@
+{
+  "name": "darwinagent",
+  "version": "1.0.0",
+  "description": "Self-evolving AI agents via git-native natural selection",
+  "main": "src/index.ts",
+  "scripts": {
+    "evolve": "ts-node src/index.ts evolve",
+    "status": "ts-node src/index.ts status",
+    "history": "ts-node src/index.ts history",
+    "start": "ts-node src/index.ts"
+  },
+  "keywords": ["ai", "agents", "evolution", "gitagent", "git", "natural-selection"],
+  "author": "ashutosh887",
+  "license": "MIT",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.39.0",
+    "chalk": "^4.1.2",
+    "commander": "^12.0.0",
+    "js-yaml": "^4.1.0",
+    "simple-git": "^3.27.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.0.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.7.0"
+  }
+}
