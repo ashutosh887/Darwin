@@ -1,10 +1,10 @@
-# DarwinAgent
+# Darwin
 
 ### Self-Evolving AI Agents via Git-Native Natural Selection
 
 > *"Agents that evolve themselves"*
 
-DarwinAgent is a multi-agent system that uses **git version control as an evolution engine** for AI agents. Instead of manually tweaking prompts, DarwinAgent automatically improves agents through a loop inspired by biological natural selection — where every generation is a git commit, every mutation is a branch, and only the fittest survive.
+Darwin is a multi-agent system that uses **git version control as an evolution engine** for AI agents. Instead of manually tweaking prompts, Darwin automatically improves agents through a loop inspired by biological natural selection — where every generation is a git commit, every mutation is a branch, and only the fittest survive.
 
 **Built for the [GitAgent Hackathon](https://hackculture.io/hackathons/gitagent-hackathon) by [Lyzr AI](https://www.lyzr.ai/)**
 
@@ -34,7 +34,7 @@ DarwinAgent is a multi-agent system that uses **git version control as an evolut
 ## Architecture
 
 ```
-DarwinAgent System (3-Agent Composition with SOD)
+Darwin System (3-Agent Composition with SOD)
 │
 ├── darwin-orchestrator/          ← Controls the evolution loop
 │   ├── agent.yaml                   Model config, dependencies, delegation
@@ -73,9 +73,9 @@ Enforced via `DUTIES.md` conflict matrices in each agent.
 
 ## Why Git?
 
-Everyone uses git to **store** agent config. DarwinAgent uses git as the **evolution medium**:
+Everyone uses git to **store** agent config. Darwin uses git as the **evolution medium**:
 
-| Biology | Git | DarwinAgent |
+| Biology | Git | Darwin |
 |---------|-----|-------------|
 | DNA | SOUL.md + RULES.md | Agent identity & constraints |
 | Reproduction | `git branch` | Create mutation branch |
@@ -96,8 +96,8 @@ Everyone uses git to **store** agent config. DarwinAgent uses git as the **evolu
 ### Setup
 
 ```bash
-git clone https://github.com/ashutosh887/darwinagent
-cd darwinagent
+git clone https://github.com/ashutosh887/Darwin
+cd Darwin
 npm install
 ```
 
@@ -206,7 +206,7 @@ git blame subject-agent/SOUL.md
 ## Project Structure
 
 ```
-darwinagent/
+darwin/
 ├── darwin-orchestrator/    Orchestrator agent (gitagent format)
 ├── subject-agent/          Subject agent being evolved
 ├── reviewer-agent/         Evaluator agent
@@ -237,6 +237,6 @@ MIT
 ---
 
 <p align="center">
-  <b>DarwinAgent</b> — where git branches are reproduction, merges are survival, and diffs are mutation tracking.<br/>
-  Natural selection for AI agents. 🧬
+  <b>Darwin</b> — where git branches are reproduction, merges are survival, and diffs are mutation tracking.<br/>
+  Natural selection for AI agents.
 </p>
