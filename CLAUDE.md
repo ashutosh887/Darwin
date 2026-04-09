@@ -1,10 +1,10 @@
-# DarwinAgent
+# Darwin
 
 Self-evolving AI agents via git-native natural selection for the GitAgent Hackathon by Lyzr AI.
 
 ## Project Overview
 
-DarwinAgent is a multi-agent system that uses git version control as an evolution engine. Three agents in gitagent standard format:
+Darwin is a multi-agent system that uses git version control as an evolution engine. Three agents in gitagent standard format:
 
 1. **darwin-orchestrator/** — Controls the evolution loop (role: orchestrator)
 2. **subject-agent/** — Customer service agent being evolved (role: subject)
@@ -33,23 +33,16 @@ Each generation = a git commit. Git branches = reproduction. Git merge = surviva
 ## Key Commands
 
 ```bash
-# Run evolution
 npx ts-node src/index.ts evolve --generations 5 --threshold 85
-
-# Check status
 npx ts-node src/index.ts status
-
-# View history
 npx ts-node src/index.ts history
-
-# View diff between generations
 npx ts-node src/index.ts diff subject-agent/SOUL.md
 ```
 
 ## Repo Structure
 
 ```
-darwinagent/
+darwin/
 ├── darwin-orchestrator/    # Orchestrator agent (gitagent format)
 │   ├── agent.yaml, SOUL.md, RULES.md, DUTIES.md
 │   ├── skills/ (evolve.md, mutate.md, select.md)
@@ -110,4 +103,4 @@ darwinagent/
 - **Event:** GitAgent Hackathon by Lyzr AI
 - **Deadline:** April 10, 2026 11:59 PM IST
 - **Submission:** https://hackculture.io/hackathons/gitagent-hackathon
-- **Repo:** https://github.com/ashutosh887/darwinagent
+- **Repo:** https://github.com/ashutosh887/Darwin
