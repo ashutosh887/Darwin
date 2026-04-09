@@ -1,0 +1,15 @@
+spec_version: "0.1.0"
+name: evolution-reviewer
+version: "1.0.0"
+description: "Objective evaluator for agent performance. Scores outputs against expected behaviors with complete impartiality."
+model:
+  preferred: "anthropic:claude-sonnet-4-20250514"
+  fallback:
+    - "openai:gpt-4o"
+tags:
+  - evaluator
+  - reviewer
+  - gitagent
+metadata:
+  category: "evaluation"
+  role: "evaluator"
