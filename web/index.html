@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DarwinAgent — Evolution Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        body { background: #0f172a; color: #e2e8f0; font-family: 'SF Mono', 'Fira Code', monospace; }
+        .glow { text-shadow: 0 0 20px rgba(56, 189, 248, 0.5); }
+        .card { background: #1e293b; border: 1px solid #334155; border-radius: 12px; }
+        .pulse { animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
+</head>
+<body class="min-h-screen p-8">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <div class="text-center mb-10">
+            <h1 class="text-4xl font-bold text-cyan-400 glow mb-2">&#x1F9EC; DarwinAgent</h1>
+            <p class="text-lg text-slate-400">Self-Evolving AI Agents via Git-Native Natural Selection</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="grid grid-cols-4 gap-4 mb-8">
+            <div class="card p-4 text-center">
+                <div class="text-sm text-slate-400 mb-1">Generation</div>
+                <div id="stat-gen" class="text-3xl font-bold text-cyan-400">-</div>
+            </div>
+            <div class="card p-4 text-center">
+                <div class="text-sm text-slate-400 mb-1">Fitness Score</div>
+                <div id="stat-score" class="text-3xl font-bold text-green-400">-</div>
+            </div>
+            <div class="card p-4 text-center">
+                <div class="text-sm text-slate-400 mb-1">Merged</div>
+                <div id="stat-merged" class="text-3xl font-bold text-emerald-400">-</div>
+            </div>
+            <div class="card p-4 text-center">
+                <div class="text-sm text-slate-400 mb-1">Discarded</div>
+                <div id="stat-discarded" class="text-3xl font-bold text-red-400">-</div>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="card p-6 mb-8">
+            <h2 class="text-lg font-semibold text-cyan-400 mb-4">Fitness Score Over Generations</h2>
+            <canvas id="fitnessChart" height="120"></canvas>
+        </div>
+
+        <!-- Two columns -->
+        <div class="grid grid-cols-2 gap-6 mb-8">
+            <!-- Evolution Log -->
+            <div class="card p-6">
+                <h2 class="text-lg font-semibold text-cyan-400 mb-4">Evolution Log</h2>
+                <div id="evolution-log" class="space-y-2 text-sm max-h-96 overflow-y-auto"></div>
+            </div>
+
+            <!-- Current SOUL.md -->
+            <div class="card p-6">
+                <h2 class="text-lg font-semibold text-cyan-400 mb-4">Current SOUL.md</h2>
+                <pre id="soul-content" class="text-sm text-slate-300 whitespace-pre-wrap max-h-96 overflow-y-auto"></pre>
+            </div>
+        </div>
+
+        <!-- Mutations Timeline -->
+        <div class="card p-6 mb-8">
+            <h2 class="text-lg font-semibold text-cyan-400 mb-4">Mutation Timeline</h2>
+            <div id="mutation-timeline" class="space-y-3"></div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center text-slate-500 text-sm mt-8">
+            Built for the <a href="https://hackculture.io/hackathons/gitagent-hackathon" class="text-cyan-400 hover:underline">GitAgent Hackathon</a> by Lyzr AI
+            &nbsp;|&nbsp; Powered by <a href="https://github.com/open-gitagent/gitagent" class="text-cyan-400 hover:underline">gitagent</a>
+        </div>
+    </div>
+
+    <script>
+        let chart;
+
+        async function loadData() {
+            try {
+                const resp = await fetch('../darwin-orchestrator/memory/evolution-log.json');
+                const data = await resp.json();
+                return data;
+            } catch {
+                return getSampleData();
+            }
+        }
+
+        function getSampleData() {
+            return {
+                generations: [
+                    { generation: 1, score: 35, mutations_applied: [], merged: true, timestamp: "2026-04-09T10:00:00Z" },
+                    { generation: 2, score: 52, mutations_applied: ["Added empathy guidelines to SOUL.md"], merged: true, timestamp: "2026-04-09T10:05:00Z" },
+                    { generation: 3, score: 48, mutations_applied: ["Overly formal tone adjustment"], merged: false, timestamp: "2026-04-09T10:10:00Z" },
+                    { generation: 4, score: 71, mutations_applied: ["Added de-escalation skill", "Refined empathy approach"], merged: true, timestamp: "2026-04-09T10:15:00Z" },
+                    { generation: 5, score: 88, mutations_applied: ["Refined RULES.md tone constraints", "Added solution-first approach"], merged: true, timestamp: "2026-04-09T10:20:00Z" }
+                ]
+            };
+        }
+
+        function updateStats(data) {
+            const gens = data.generations;
+            if (gens.length === 0) {
+                document.getElementById('stat-gen').textContent = '0';
+                document.getElementById('stat-score').textContent = '-';
+                document.getElementById('stat-merged').textContent = '0';
+                document.getElementById('stat-discarded').textContent = '0';
+                return;
+            }
+            const latest = gens[gens.length - 1];
+            document.getElementById('stat-gen').textContent = latest.generation;
+            document.getElementById('stat-score').textContent = latest.score + '/100';
+            document.getElementById('stat-merged').textContent = gens.filter(g => g.merged).length;
+            document.getElementById('stat-discarded').textContent = gens.filter(g => !g.merged).length;
+
+            const scoreEl = document.getElementById('stat-score');
+            scoreEl.className = latest.score >= 85 ? 'text-3xl font-bold text-green-400' :
+                                latest.score >= 60 ? 'text-3xl font-bold text-yellow-400' :
+                                'text-3xl font-bold text-red-400';
+        }
+
+        function updateChart(data) {
+            const gens = data.generations;
+            const labels = gens.map(g => 'Gen ' + g.generation);
+            const scores = gens.map(g => g.score);
+            const colors = gens.map(g => g.merged ? 'rgba(52, 211, 153, 1)' : 'rgba(248, 113, 113, 1)');
+
+            const ctx = document.getElementById('fitnessChart').getContext('2d');
+
+            if (chart) chart.destroy();
+
+            chart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels,
+                    datasets: [{
+                        label: 'Fitness Score',
+                        data: scores,
+                        borderColor: 'rgba(56, 189, 248, 1)',
+                        backgroundColor: 'rgba(56, 189, 248, 0.1)',
+                        fill: true,
+                        tension: 0.3,
+                        pointBackgroundColor: colors,
+                        pointRadius: 6,
+                        pointHoverRadius: 8,
+                    }, {
+                        label: 'Threshold',
+                        data: scores.map(() => 85),
+                        borderColor: 'rgba(250, 204, 21, 0.5)',
+                        borderDash: [5, 5],
+                        pointRadius: 0,
+                        fill: false,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: { labels: { color: '#94a3b8' } }
+                    },
+                    scales: {
+                        y: {
+                            min: 0, max: 100,
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#1e293b' }
+                        },
+                        x: {
+                            ticks: { color: '#94a3b8' },
+                            grid: { color: '#1e293b' }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateLog(data) {
+            const container = document.getElementById('evolution-log');
+            container.innerHTML = '';
+            for (const gen of data.generations) {
+                const statusIcon = gen.merged ? '<span class="text-green-400">&#x2705;</span>' : '<span class="text-red-400">&#x274C;</span>';
+                const mutations = gen.mutations_applied.length > 0 ?
+                    gen.mutations_applied.map(m => `<div class="text-slate-500 ml-6">&#x2192; ${m}</div>`).join('') :
+                    '<div class="text-slate-500 ml-6">&#x2192; Initial evaluation</div>';
+                container.innerHTML += `
+                    <div class="border-l-2 ${gen.merged ? 'border-green-400' : 'border-red-400'} pl-3">
+                        <div>${statusIcon} <span class="text-white font-semibold">Gen ${gen.generation}</span> &#x2014; Score: <span class="${gen.score >= 85 ? 'text-green-400' : gen.score >= 60 ? 'text-yellow-400' : 'text-red-400'}">${gen.score}/100</span></div>
+                        ${mutations}
+                    </div>
+                `;
+            }
+        }
+
+        function updateTimeline(data) {
+            const container = document.getElementById('mutation-timeline');
+            container.innerHTML = '';
+            for (const gen of data.generations) {
+                if (gen.mutations_applied.length === 0) continue;
+                const merged = gen.merged;
+                container.innerHTML += `
+                    <div class="flex items-start gap-3">
+                        <div class="flex-shrink-0 w-8 h-8 rounded-full ${merged ? 'bg-green-900 text-green-400' : 'bg-red-900 text-red-400'} flex items-center justify-center text-xs font-bold">${gen.generation}</div>
+                        <div>
+                            <div class="text-sm font-semibold ${merged ? 'text-green-400' : 'text-red-400'}">${merged ? 'Merged' : 'Discarded'} &#x2014; Score: ${gen.score}/100</div>
+                            ${gen.mutations_applied.map(m => `<div class="text-sm text-slate-400">&#x2022; ${m}</div>`).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        async function init() {
+            const data = await loadData();
+            updateStats(data);
+            updateChart(data);
+            updateLog(data);
+            updateTimeline(data);
+
+            // Try to load current SOUL.md
+            try {
+                const soulResp = await fetch('../subject-agent/SOUL.md');
+                const soulText = await soulResp.text();
+                document.getElementById('soul-content').textContent = soulText;
+            } catch {
+                document.getElementById('soul-content').textContent =
+                    '# Customer Service Agent\n\nI am a customer service assistant. I answer customer questions.\n\n## My Approach\nI respond to what customers ask me.';
+            }
+        }
+
+        init();
+        // Auto-refresh every 10 seconds
+        setInterval(init, 10000);
+    </script>
+</body>
+</html>
