@@ -1,6 +1,6 @@
 # Duties
 
-System-wide segregation of duties for the DarwinAgent evolution system.
+System-wide segregation of duties for the Darwin evolution system.
 
 ## Roles
 

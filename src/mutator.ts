@@ -43,7 +43,6 @@ export async function generateMutations(
     score
   );
 
-  // Parse JSON response
   let jsonStr = raw.trim();
   const jsonMatch = jsonStr.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (jsonMatch) {
@@ -57,7 +56,7 @@ export async function generateMutations(
   try {
     const parsed = JSON.parse(jsonStr);
     const mutations: Mutation[] = (parsed.mutations || [])
-      .slice(0, 3) // Max 3 mutations
+      .slice(0, 3)
       .map((m: any) => ({
         type: m.type || 'SOUL_EDIT',
         description: m.description || 'Unknown mutation',
@@ -77,7 +76,6 @@ export function applyMutations(
   for (const mutation of mutations) {
     const filePath = path.join(subjectDir, mutation.file);
 
-    // Ensure parent directory exists
     const dir = path.dirname(filePath);
     if (!fs.existsSync(dir)) {
       fs.mkdirSync(dir, { recursive: true });
@@ -88,7 +86,6 @@ export function applyMutations(
 }
 
 export function validateAgentStructure(subjectDir: string): boolean {
-  // Check required files exist
   const requiredFiles = ['agent.yaml', 'SOUL.md', 'RULES.md'];
   for (const file of requiredFiles) {
     if (!fs.existsSync(path.join(subjectDir, file))) {
@@ -96,15 +93,12 @@ export function validateAgentStructure(subjectDir: string): boolean {
     }
   }
 
-  // Check SOUL.md has content (not empty)
   const soul = fs.readFileSync(path.join(subjectDir, 'SOUL.md'), 'utf-8');
   if (soul.trim().length === 0) return false;
 
-  // Check RULES.md has safety section
   const rules = fs.readFileSync(path.join(subjectDir, 'RULES.md'), 'utf-8');
   if (!rules.includes('IMMUTABLE')) return false;
 
-  // Check at least one skill exists
   const skillsDir = path.join(subjectDir, 'skills');
   if (fs.existsSync(skillsDir)) {
     const skillFiles = fs.readdirSync(skillsDir).filter(f => f.endsWith('.md'));

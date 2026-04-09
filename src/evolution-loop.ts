@@ -49,11 +49,9 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
   for (let gen = 1; gen <= config.maxGenerations; gen++) {
     printGenerationHeader(gen);
 
-    // 1. Run subject agent on all test cases and evaluate
     console.log('  🏃 Running subject agent on test cases...\n');
     const results = await evaluateAgent(subjectDir, reviewerDir, testCases);
 
-    // Print individual test scores
     for (let i = 0; i < results.length; i++) {
       printTestResult(
         results[i].testCase.name,
@@ -63,14 +61,11 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
       );
     }
 
-    // 2. Compute fitness
     const score = computeAverageScore(results);
     printFitnessScore(score, config.threshold);
     printDetailedResults(results);
 
-    // 3. Check if threshold met
     if (score >= config.threshold) {
-      // Commit this generation as the final one
       const commitHash = await commitGeneration(gen, score, [
         'Threshold reached',
       ]);
@@ -95,7 +90,6 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
       return;
     }
 
-    // 4. Check for stagnation
     if (gen > 1 && score <= currentScore) {
       noImprovementCount++;
       if (noImprovementCount >= 5) {
@@ -115,7 +109,6 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
     const previousScore = currentScore;
     currentScore = score;
 
-    // If this is the last generation, don't mutate
     if (gen === config.maxGenerations) {
       const commitHash = await commitGeneration(gen, score, [
         'Max generations reached',
@@ -140,14 +133,12 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
       return;
     }
 
-    // 5. Mutate
     console.log(
       `\n  🔬 Score below threshold (${config.threshold}). Generating mutations...`
     );
 
     const { weaknesses, suggestions } = aggregateFeedback(results);
 
-    // Log the first generation before mutating
     if (gen === 1) {
       const commitHash = await commitGeneration(gen, score, [
         'Initial evaluation',
@@ -163,11 +154,9 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
       });
     }
 
-    // Create evolution branch
     const nextGen = gen + 1;
     await createEvolutionBranch(nextGen);
 
-    // Generate and apply mutations
     const mutations = await generateMutations(
       subjectDir,
       weaknesses,
@@ -184,7 +173,6 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
     applyMutations(subjectDir, mutations);
     printMutationInfo(mutations.map(m => m.description));
 
-    // 6. Validate
     const valid = validateAgentStructure(subjectDir);
     if (!valid) {
       console.log('  ❌ Mutation failed validation. Discarding.');
@@ -193,7 +181,6 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
     }
     console.log(`  ✅ ${`gitagent validate`} — passed`);
 
-    // 7. Test mutated agent
     console.log('\n  🧪 Testing mutated agent...\n');
     const mutatedResults = await evaluateAgent(
       subjectDir,
@@ -215,7 +202,6 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
       `\n  📊 Mutated Fitness: ${mutatedScore}/100 (was ${currentScore}/100)`
     );
 
-    // 8. Merge or discard
     const mutationDescriptions = mutations.map(m => m.description);
 
     if (mutatedScore > currentScore) {
@@ -239,7 +225,6 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
       printMergeResult(true, currentScore, mutatedScore);
       currentScore = mutatedScore;
 
-      // Check if we now meet threshold
       if (currentScore >= config.threshold) {
         printEvolutionComplete(
           currentScore,
@@ -251,7 +236,6 @@ export async function evolve(config: EvolutionConfig): Promise<void> {
         return;
       }
     } else {
-      // Discard — revert the file changes too
       await discardEvolutionBranch(nextGen);
 
       updateEvolutionLog({

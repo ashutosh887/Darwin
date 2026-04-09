@@ -8,7 +8,6 @@ export async function runAgent(agentDir: string, userMessage: string): Promise<s
   const soul = fs.readFileSync(path.join(agentDir, 'SOUL.md'), 'utf-8');
   const rules = fs.readFileSync(path.join(agentDir, 'RULES.md'), 'utf-8');
 
-  // Read all skills
   const skillsDir = path.join(agentDir, 'skills');
   let skills = '';
   if (fs.existsSync(skillsDir)) {
@@ -18,7 +17,6 @@ export async function runAgent(agentDir: string, userMessage: string): Promise<s
       .join('\n\n');
   }
 
-  // Read knowledge if exists
   const knowledgeDir = path.join(agentDir, 'knowledge');
   let knowledge = '';
   if (fs.existsSync(knowledgeDir)) {

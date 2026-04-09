@@ -17,13 +17,11 @@ export function loadTestCases(examplesDir: string): TestCase[] {
 }
 
 export function parseEvaluation(raw: string): EvaluationResult {
-  // Extract JSON from the response (handle markdown code blocks)
   let jsonStr = raw.trim();
   const jsonMatch = jsonStr.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (jsonMatch) {
     jsonStr = jsonMatch[1].trim();
   }
-  // Also try to find raw JSON object
   const objMatch = jsonStr.match(/\{[\s\S]*\}/);
   if (objMatch) {
     jsonStr = objMatch[0];
@@ -41,7 +39,6 @@ export function parseEvaluation(raw: string): EvaluationResult {
       suggestions: Array.isArray(parsed.suggestions) ? parsed.suggestions : [],
     };
   } catch {
-    // Fallback if JSON parsing fails
     return {
       total_score: 30,
       empathy: 8,
@@ -66,10 +63,7 @@ export async function evaluateAgent(
   const results: TestResult[] = [];
 
   for (const tc of testCases) {
-    // Run subject agent on test case
     const response = await runAgent(subjectDir, tc.input);
-
-    // Run reviewer evaluation
     const evalRaw = await runReviewerEvaluation(
       reviewerDir,
       tc.name,

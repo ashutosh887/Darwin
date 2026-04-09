@@ -12,10 +12,8 @@ import chalk from 'chalk';
 const program = new Command();
 
 program
-  .name('darwinagent')
-  .description(
-    'Self-evolving AI agents via git-native natural selection'
-  )
+  .name('darwin')
+  .description('Self-evolving AI agents via git-native natural selection')
   .version('1.0.0');
 
 program
@@ -62,7 +60,7 @@ program
     printBanner();
     const log = readEvolutionLog();
     if (log.generations.length === 0) {
-      console.log(chalk.dim('  No evolution runs yet. Run `darwinagent evolve` to start.'));
+      console.log(chalk.dim('  No evolution runs yet. Run `darwin evolve` to start.'));
       return;
     }
     const latest = log.generations[log.generations.length - 1];
@@ -107,8 +105,6 @@ program
     const dashboardPath = require('path').resolve(__dirname, '../web/index.html');
     console.log(`  📊 Dashboard: file://${dashboardPath}`);
     console.log(chalk.dim('  Open the above URL in your browser.'));
-
-    // Try to open in browser
     const { exec } = require('child_process');
     exec(`open "${dashboardPath}"`, () => {});
   });

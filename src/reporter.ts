@@ -13,7 +13,7 @@ export function printBanner(): void {
   console.log(
     chalk.cyan(`
 ╔══════════════════════════════════════════════════════════╗
-║          🧬  DarwinAgent Evolution Engine  🧬           ║
+║            🧬  Darwin Evolution Engine  🧬              ║
 ║     Self-Evolving AI Agents via Natural Selection       ║
 ╚══════════════════════════════════════════════════════════╝
 `)
