@@ -1,0 +1,24 @@
+spec_version: "0.1.0"
+name: darwin-orchestrator
+version: "1.0.0"
+description: "Evolution controller that orchestrates self-improvement of AI agents using git-native natural selection"
+model:
+  preferred: "anthropic:claude-sonnet-4-20250514"
+  fallback:
+    - "openai:gpt-4o"
+delegation:
+  mode: auto
+dependencies:
+  - name: subject-agent
+    source: "../subject-agent"
+    mount: agents/subject
+  - name: reviewer-agent
+    source: "../reviewer-agent"
+    mount: agents/reviewer
+tags:
+  - evolution
+  - orchestrator
+  - gitagent
+metadata:
+  category: "evolution-engine"
+  role: "orchestrator"
