@@ -1,5 +1,5 @@
 {
-  "name": "darwinagent",
+  "name": "darwin",
   "version": "1.0.0",
   "description": "Self-evolving AI agents via git-native natural selection",
   "main": "src/index.ts",
@@ -9,7 +9,14 @@
     "history": "ts-node src/index.ts history",
     "start": "ts-node src/index.ts"
   },
-  "keywords": ["ai", "agents", "evolution", "gitagent", "git", "natural-selection"],
+  "keywords": [
+    "ai",
+    "agents",
+    "evolution",
+    "gitagent",
+    "git",
+    "natural-selection"
+  ],
   "author": "ashutosh887",
   "license": "MIT",
   "dependencies": {
