@@ -1,0 +1,15 @@
+spec_version: "0.1.0"
+name: customer-service-agent
+version: "1.0.0"
+description: "A customer service agent that evolves to handle customer interactions better over time"
+model:
+  preferred: "anthropic:claude-sonnet-4-20250514"
+  fallback:
+    - "openai:gpt-4o"
+tags:
+  - customer-service
+  - subject
+  - evolvable
+metadata:
+  category: "customer-service"
+  role: "subject"
